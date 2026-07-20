@@ -50,20 +50,21 @@ baseline comparison.
 
 ---
 
-## 2. Datasets
+## 7. Citation
 
-| Dataset | Status | Notebook | Notes |
-|---|---|---|---|
-| PHEME | ✅ implemented | [`notebooks/pheme.ipynb`](notebooks/pheme.ipynb) | 9-event veracity release (Zubiaga et al.) |
-| Twitter16 | ✅ implemented | [`notebooks/twitter16.ipynb`](notebooks/twitter16.ipynb) | Ma et al. release; propagation trees + auto-fetched source-tweet text |
-| Twitter15 | 🔜 coming soon | `notebooks/twitter15.ipynb` | Same pipeline as Twitter16, adapted for Twitter15 |
-| Weibo | 🔜 coming soon | `notebooks/weibo.ipynb` | Chinese-language rumor dataset; will use a multilingual/Chinese encoder variant |
+If you use this code, please cite the datasets appropriately:
 
-Each notebook downloads/extracts its own dataset automatically (with clear
-fallback instructions if a manual upload is needed) — no dataset files are
-committed to this repository.
+- **PHEME** — Zubiaga, A., Liakata, M., Procter, R., Wong Sak Hoi, G., & Tolmie, P.
+  (2016). Analysing how people orient to and spread rumours in social media by
+  looking at conversational threads.
+- **Twitter15 / Twitter16** — Ma, J., Gao, W., & Wong, K.-F. (2017). Detect rumors
+  in microblog posts using propagation structure via kernel learning. *ACL*.
+- **Weibo** — Ma, J., Gao, W., Mitra, P., Kwon, S., Jansen, B. J., Wong, K.-F., &
+  Cha, M. (2016). Detecting rumors from microblogs with recurrent neural networks.
+  *IJCAI*.
 
----
+A citation entry for this repository itself can be added here once you decide how
+you'd like it to be cited (e.g. via a `CITATION.cff` file).
 
 ## 3. Repository structure
 
