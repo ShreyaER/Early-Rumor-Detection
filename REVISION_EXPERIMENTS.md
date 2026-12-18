@@ -200,23 +200,25 @@ No difference among the BERT variants, or between any of them and source-only BE
 
 ## 9. Figures in the manuscript
 
+All three figures cover the four datasets and are drawn only from files in `results/`, so every value in them is also in a manuscript table.
+
 | Figure | File | Drawn from |
 |---|---|---|
-| Figure 1: decomposition of the mean first TTD (Twitter16, PHEME) | `figures/fig_ttd_decomposition.pdf` | `results/combined/all_runs_combined.csv` |
-| Figure 2: rumor-class F1 against observation time (Twitter16, PHEME) | `figures/fig_f1_vs_time.pdf` | `results/combined/all_runs_combined.csv` (same values as the F1-by-time table) |
-| Figure 3: paired differences with 95% CIs (Twitter16, PHEME) | `figures/fig_forest.pdf` | `results/twitter16/table_event_level_tests.csv`, `results/pheme/pheme_event_tests.csv` |
+| Figure 1: decomposition of the mean first TTD | `figures/fig_ttd_decomposition.pdf` | Twitter15 run JSONs (`ttd`), `results/combined/all_runs_combined.csv` (Twitter16, PHEME), `results/weibo/weibo_30.csv` |
+| Figure 2: rumor-class F1 as more of the event is observed | `figures/fig_f1_vs_time.pdf` | Twitter15 run JSONs (`by_checkpoint`), `all_runs_combined.csv` (Twitter16, PHEME), Weibo first-*k* table in `results/weibo/reply30/report.txt` |
+| Figure 3: paired differences in rumor-class F1 | `figures/fig_forest.pdf` | `results/twitter15/analysis/twitter15_tests.csv` and `twitter15_vs_sourceonly.csv`, `results/twitter16/table_event_level_tests.csv`, `results/pheme/pheme_event_tests.csv`, `results/weibo/weibo_tests.csv` |
 
 Regenerate all three with:
 
 ```
-python code/make_figs.py results/combined/all_runs_combined.csv results/twitter16/table_event_level_tests.csv results/pheme/pheme_event_tests.csv figures
+python code/make_figs.py results figures
 ```
 
-`results/combined/all_runs_combined.csv` is exported by `notebooks/pheme_twitter16_visualisation.ipynb`, which recomputes every metric from the `.npz` prediction files with the same metric function as the experiment notebooks.
+`results/combined/all_runs_combined.csv` is exported by `notebooks/pheme_twitter16_visualisation.ipynb`, which recomputes every Twitter16/PHEME metric from the `.npz` prediction files with the same metric function as the experiment notebooks. `results/twitter15/analysis/twitter15_vs_sourceonly.csv` is produced by block 6 of `notebooks/twitter15_baselines_and_tests.py`.
 
 ## Raw prediction files
 
-The per-run `.npz` files (Twitter16 `runs/*.npz`; PHEME `*_s<seed>.npz` from parts 1–4) are attached to the GitHub release `revision-1` as `raw_predictions_twitter16_pheme.zip`. The Twitter15 `.npz` files are in `results/twitter15/`. The Weibo `.pkl` files (about 0.7 GB) are available from the authors on request. `code/pheme_analysis.py` and the visualisation notebook read them directly.
+The per-run `.npz` files (Twitter16 `runs/*.npz`; PHEME `*_s<seed>.npz` from parts 1–4) are attached to the GitHub release `revision-1` as `raw_predictions_twitter16_pheme.zip`. The Twitter15 `.npz` files are in `results/twitter15/`. The Weibo `.pkl` files (60 files: 10 methods x 3 seeds x 2 reply budgets) are attached to the same release as `raw_predictions_weibo.zip` (folders `reply30/` and `reply10/`); `notebooks/weibo_recompute.py` reads them. `code/pheme_analysis.py` and the visualisation notebook read them directly.
 
 ## Files not used in the paper
 
