@@ -1,0 +1,70 @@
+[2026-12-15 08:13:59] device=cuda dataset=twitter15 args={'dataset': 'twitter15', 'data_dir': '/content/drive/MyDrive/Twitter1516/twitter15', 'out_dir': '/content/drive/MyDrive/rumor_revision/runs_sens/lam0.1', 'methods': ['proposed'], 'seeds': [42, 43, 44], 'epochs': 20, 'batch_size': 32, 'eval_batch_size': 128, 'lr': 2e-05, 'lam': 0.1, 'tau': 0.5, 'max_len': 256, 'max_replies': 30, 'commit_conf': 0.9, 'encoder': None, 'split': 'legacy', 'limit_events': 0}
+[2026-12-15 08:13:59] FORMAT: ACL2017 label.txt/tree layout detected for twitter15 -> observation = source text + [structure] retweet descriptor (no reply text); pos_weight=True
+[2026-12-15 08:14:04] LOADED 1490 events: rumor(1)=1116 non-rumor(0)=374 | mean #replies=401.2 | replies within 30 min: mean=147.7
+[2026-12-15 08:14:04] SPLIT train: 1043 events, rumor=780, non-rumor=263
+[2026-12-15 08:14:04] SPLIT val: 149 events, rumor=113, non-rumor=36
+[2026-12-15 08:14:04] SPLIT test: 298 events, rumor=223, non-rumor=75
+[2026-12-15 08:14:15] proposed seed42 epoch 1/20 loss=0.6415 val_f1@30min=0.7320
+[2026-12-15 08:14:24] proposed seed42 epoch 2/20 loss=0.4757 val_f1@30min=0.8223
+[2026-12-15 08:14:34] proposed seed42 epoch 3/20 loss=0.3526 val_f1@30min=0.9023
+[2026-12-15 08:14:43] proposed seed42 epoch 4/20 loss=0.2662 val_f1@30min=0.9217
+[2026-12-15 08:14:52] proposed seed42 epoch 5/20 loss=0.2219 val_f1@30min=0.9116
+[2026-12-15 08:15:00] proposed seed42 epoch 6/20 loss=0.2036 val_f1@30min=0.9273
+[2026-12-15 08:15:09] proposed seed42 epoch 7/20 loss=0.1980 val_f1@30min=0.9279
+[2026-12-15 08:15:18] proposed seed42 epoch 8/20 loss=0.1963 val_f1@30min=0.9369
+[2026-12-15 08:15:27] proposed seed42 epoch 9/20 loss=0.1947 val_f1@30min=0.9327
+[2026-12-15 08:15:36] proposed seed42 epoch 10/20 loss=0.1930 val_f1@30min=0.9369
+[2026-12-15 08:15:45] proposed seed42 epoch 11/20 loss=0.1918 val_f1@30min=0.9369
+[2026-12-15 08:15:54] proposed seed42 epoch 12/20 loss=0.1912 val_f1@30min=0.9417
+[2026-12-15 08:16:03] proposed seed42 epoch 13/20 loss=0.1908 val_f1@30min=0.9333
+[2026-12-15 08:16:11] proposed seed42 epoch 14/20 loss=0.1902 val_f1@30min=0.9422
+[2026-12-15 08:16:20] proposed seed42 epoch 15/20 loss=0.1900 val_f1@30min=0.9417
+[2026-12-15 08:16:29] proposed seed42 epoch 16/20 loss=0.1894 val_f1@30min=0.9417
+[2026-12-15 08:16:38] proposed seed42 epoch 17/20 loss=0.1899 val_f1@30min=0.9375
+[2026-12-15 08:16:47] proposed seed42 epoch 18/20 loss=0.1896 val_f1@30min=0.9375
+[2026-12-15 08:16:55] proposed seed42 epoch 19/20 loss=0.1891 val_f1@30min=0.9375
+[2026-12-15 08:17:04] proposed seed42 epoch 20/20 loss=0.1884 val_f1@30min=0.9375
+[2026-12-15 08:17:09] DONE proposed_seed42: F1@30min=0.9197 TTD_first=4.02 cov_first=0.896 drift=0.0011 flip=0.0034 (3.1 min)
+[2026-12-15 08:17:19] proposed seed43 epoch 1/20 loss=0.6402 val_f1@30min=0.8479
+[2026-12-15 08:17:28] proposed seed43 epoch 2/20 loss=0.4722 val_f1@30min=0.9351
+[2026-12-15 08:17:37] proposed seed43 epoch 3/20 loss=0.3425 val_f1@30min=0.9345
+[2026-12-15 08:17:46] proposed seed43 epoch 4/20 loss=0.2555 val_f1@30min=0.9333
+[2026-12-15 08:17:55] proposed seed43 epoch 5/20 loss=0.2157 val_f1@30min=0.9391
+[2026-12-15 08:18:04] proposed seed43 epoch 6/20 loss=0.2034 val_f1@30min=0.9520
+[2026-12-15 08:18:13] proposed seed43 epoch 7/20 loss=0.1992 val_f1@30min=0.9427
+[2026-12-15 08:18:22] proposed seed43 epoch 8/20 loss=0.1962 val_f1@30min=0.9422
+[2026-12-15 08:18:31] proposed seed43 epoch 9/20 loss=0.1942 val_f1@30min=0.9422
+[2026-12-15 08:18:39] proposed seed43 epoch 10/20 loss=0.1929 val_f1@30min=0.9427
+[2026-12-15 08:18:48] proposed seed43 epoch 11/20 loss=0.1925 val_f1@30min=0.9427
+[2026-12-15 08:18:57] proposed seed43 epoch 12/20 loss=0.1914 val_f1@30min=0.9427
+[2026-12-15 08:19:06] proposed seed43 epoch 13/20 loss=0.1909 val_f1@30min=0.9474
+[2026-12-15 08:19:15] proposed seed43 epoch 14/20 loss=0.1905 val_f1@30min=0.9474
+[2026-12-15 08:19:24] proposed seed43 epoch 15/20 loss=0.1905 val_f1@30min=0.9469
+[2026-12-15 08:19:32] proposed seed43 epoch 16/20 loss=0.1898 val_f1@30min=0.9474
+[2026-12-15 08:19:41] proposed seed43 epoch 17/20 loss=0.1894 val_f1@30min=0.9469
+[2026-12-15 08:19:50] proposed seed43 epoch 18/20 loss=0.1891 val_f1@30min=0.9474
+[2026-12-15 08:19:59] proposed seed43 epoch 19/20 loss=0.1889 val_f1@30min=0.9474
+[2026-12-15 08:20:07] proposed seed43 epoch 20/20 loss=0.1895 val_f1@30min=0.9474
+[2026-12-15 08:20:13] DONE proposed_seed43: F1@30min=0.9158 TTD_first=4.60 cov_first=0.879 drift=0.0016 flip=0.0034 (3.1 min)
+[2026-12-15 08:20:22] proposed seed44 epoch 1/20 loss=0.6426 val_f1@30min=0.7919
+[2026-12-15 08:20:32] proposed seed44 epoch 2/20 loss=0.4732 val_f1@30min=0.8141
+[2026-12-15 08:20:41] proposed seed44 epoch 3/20 loss=0.3552 val_f1@30min=0.8981
+[2026-12-15 08:20:50] proposed seed44 epoch 4/20 loss=0.2649 val_f1@30min=0.9273
+[2026-12-15 08:20:59] proposed seed44 epoch 5/20 loss=0.2224 val_f1@30min=0.9515
+[2026-12-15 08:21:08] proposed seed44 epoch 6/20 loss=0.2073 val_f1@30min=0.9474
+[2026-12-15 08:21:17] proposed seed44 epoch 7/20 loss=0.2012 val_f1@30min=0.9520
+[2026-12-15 08:21:26] proposed seed44 epoch 8/20 loss=0.1983 val_f1@30min=0.9459
+[2026-12-15 08:21:35] proposed seed44 epoch 9/20 loss=0.1954 val_f1@30min=0.9558
+[2026-12-15 08:21:44] proposed seed44 epoch 10/20 loss=0.1939 val_f1@30min=0.9511
+[2026-12-15 08:21:52] proposed seed44 epoch 11/20 loss=0.1937 val_f1@30min=0.9558
+[2026-12-15 08:22:01] proposed seed44 epoch 12/20 loss=0.1930 val_f1@30min=0.9515
+[2026-12-15 08:22:10] proposed seed44 epoch 13/20 loss=0.1933 val_f1@30min=0.9511
+[2026-12-15 08:22:19] proposed seed44 epoch 14/20 loss=0.1913 val_f1@30min=0.9558
+[2026-12-15 08:22:28] proposed seed44 epoch 15/20 loss=0.1915 val_f1@30min=0.9558
+[2026-12-15 08:22:36] proposed seed44 epoch 16/20 loss=0.1906 val_f1@30min=0.9558
+[2026-12-15 08:22:45] proposed seed44 epoch 17/20 loss=0.1906 val_f1@30min=0.9558
+[2026-12-15 08:22:54] proposed seed44 epoch 18/20 loss=0.1900 val_f1@30min=0.9558
+[2026-12-15 08:23:03] proposed seed44 epoch 19/20 loss=0.1897 val_f1@30min=0.9558
+[2026-12-15 08:23:11] proposed seed44 epoch 20/20 loss=0.1901 val_f1@30min=0.9558
+[2026-12-15 08:23:16] DONE proposed_seed44: F1@30min=0.9301 TTD_first=3.63 cov_first=0.909 drift=0.0018 flip=0.0056 (3.1 min)
+[2026-12-15 08:23:16] ALL DONE

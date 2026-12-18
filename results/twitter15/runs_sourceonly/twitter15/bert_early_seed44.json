@@ -1,0 +1,76 @@
+{
+ "n_test": 298,
+ "n_pos": 223,
+ "threshold": 0.5,
+ "at_W": {
+  "accuracy": 0.8859060402684564,
+  "precision": 0.8764940239043825,
+  "recall": 0.9865470852017937,
+  "f1": 0.9282700421940928,
+  "auc": 0.9317488789237668
+ },
+ "by_checkpoint": {
+  "1": 0.9282700421940928,
+  "2": 0.9282700421940928,
+  "5": 0.9282700421940928,
+  "10": 0.9282700421940928,
+  "15": 0.9282700421940928,
+  "20": 0.9282700421940928,
+  "30": 0.9282700421940928
+ },
+ "count_rule_f1": {
+  "1": 0.9282700421940928,
+  "3": 0.9282700421940928,
+  "5": 0.9282700421940928,
+  "10": 0.9282700421940928
+ },
+ "ttd": {
+  "ttd_first": 4.308724832214765,
+  "coverage_first": 0.8859060402684564,
+  "ttd_stable": 4.308724832214765,
+  "coverage_stable": 0.8859060402684564,
+  "cap": 30,
+  "checkpoints": [
+   1,
+   2,
+   5,
+   10,
+   15,
+   20,
+   30
+  ]
+ },
+ "commit": {
+  "conf": 0.9,
+  "mean_commit_time": 3.335570469798658,
+  "committed_fraction": 0.9194630872483222,
+  "decision_accuracy": 0.8859060402684564,
+  "decision_f1": 0.9282700421940928
+ },
+ "stability": {
+  "drift_consec_all": 8.000623497039783e-10,
+  "drift_consec_changed": 1.6033997463082983e-09,
+  "frac_pairs_changed": 0.9563758389261745,
+  "drift_final_all": 8.000623497039783e-10,
+  "drift_final_changed": 4.07321038009556e-10,
+  "inter_event_dist": 0.5030994415283203,
+  "flip_rate_all": 0.0,
+  "flip_rate_changed": 0.0,
+  "events_with_flip": 0.0
+ },
+ "dataset": "twitter15",
+ "method": "bert_early",
+ "seed": 44,
+ "epochs": 20,
+ "best_epoch": 5,
+ "best_val_f1": 0.9205020920502092,
+ "encoder": "bert-base-uncased",
+ "split": "legacy",
+ "lam": 0.3,
+ "tau": 0.5,
+ "max_replies": 30,
+ "max_len": 256,
+ "n_train": 1043,
+ "n_val": 149,
+ "runtime_s": 77.08548760414124
+}
