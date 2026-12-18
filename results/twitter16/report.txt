@@ -1,0 +1,434 @@
+Runs found: 48 (bert_early: 3, branch_lstm: 3, cnn_text: 3, no_contrastive: 3, no_pairing: 3, prop_gnn: 3, proposed: 3, rnn: 3, sens_lam-0.1: 3, sens_lam-0.5: 3, sens_lam-1.0: 3, sens_tau-0.1: 3, sens_tau-0.3: 3, sens_tau-1.0: 3, source_only: 3, temp_gnn: 3)
+TTD checkpoints (min): 1, 2, 5, 10, 15, 20, 30; cap W = 30 min; stability times: [5, 10, 20, 30]; first-k: [1, 3, 5, 10]; commitment confidence >= 0.9
+
+=== tableA_main_and_ablation ===
+                            acc       F1 (rumor)         macro-F1     AUC  TTD first  TTD stable  cov first  cov stable
+run                                                                                                                    
+source_only      0.897 ± 0.0094  0.9317 ± 0.0054   0.861 ± 0.0166  0.9263       3.99        3.99      0.897       0.897
+bert_early      0.8835 ± 0.0169  0.9239 ± 0.0107  0.8371 ± 0.0272  0.9355       4.38        4.38      0.883       0.883
+no_contrastive  0.8862 ± 0.0141  0.9242 ± 0.0089  0.8478 ± 0.0209  0.9399       4.08        4.32      0.894       0.886
+no_pairing       0.916 ± 0.0205  0.9425 ± 0.0142  0.8934 ± 0.0254  0.9429       2.96        3.44      0.932       0.916
+proposed        0.9079 ± 0.0286  0.9381 ± 0.0196  0.8787 ± 0.0362  0.9428       3.30        3.70      0.921       0.908
+
+=== tableA2_baseline_comparison ===
+                            acc        precision           recall       F1 (rumor)         macro-F1     AUC  TTD first  cov first  TTD stable  cov stable
+run                                                                                                                                                      
+cnn_text        0.8103 ± 0.0401  0.8629 ± 0.0424  0.8913 ± 0.0784  0.8747 ± 0.0304  0.7347 ± 0.0512  0.8799       6.50      0.810        6.50       0.810
+rnn             0.7317 ± 0.0495  0.8953 ± 0.0387  0.7319 ± 0.1197  0.7998 ± 0.0526  0.6886 ± 0.0216  0.8017       7.65      0.783        9.34       0.732
+branch_lstm     0.8103 ± 0.0205  0.8666 ± 0.0346  0.8841 ± 0.0166  0.8747 ± 0.0097  0.7404 ± 0.0451  0.8342       6.47      0.813        6.55       0.810
+prop_gnn        0.7127 ± 0.0523  0.8719 ± 0.0631  0.7246 ± 0.0251  0.7909 ± 0.0346  0.6651 ± 0.0682  0.7950       4.81      0.875        9.53       0.713
+temp_gnn        0.8157 ± 0.0588  0.9363 ± 0.0281   0.808 ± 0.0599   0.867 ± 0.0457   0.783 ± 0.0628  0.8948       5.32      0.862        6.72       0.816
+source_only      0.897 ± 0.0094  0.9254 ± 0.0191  0.9384 ± 0.0126  0.9317 ± 0.0054   0.861 ± 0.0166  0.9263       3.99      0.897        3.99       0.897
+bert_early      0.8835 ± 0.0169  0.9035 ± 0.0204  0.9457 ± 0.0188  0.9239 ± 0.0107  0.8371 ± 0.0272  0.9355       4.38      0.883        4.38       0.883
+no_contrastive  0.8862 ± 0.0141   0.921 ± 0.0152  0.9275 ± 0.0063  0.9242 ± 0.0089  0.8478 ± 0.0209  0.9399       4.08      0.894        4.32       0.886
+no_pairing       0.916 ± 0.0205  0.9657 ± 0.0116  0.9203 ± 0.0166  0.9425 ± 0.0142  0.8934 ± 0.0254  0.9429       2.96      0.932        3.44       0.916
+proposed        0.9079 ± 0.0286  0.9419 ± 0.0217  0.9348 ± 0.0288  0.9381 ± 0.0196  0.8787 ± 0.0362  0.9428       3.30      0.921        3.70       0.908
+
+=== tableB_stability ===
+                flip_rate  events_with_flip  flip_rate_changed  frac_pairs_changed  consec_drift  consec_drift_changed  final_drift  inter_event_dist  norm_drift  norm_final_drift
+run                                                                                                                                                                                
+cnn_text           0.0000            0.0000             0.0000              0.9729           NaN                   NaN          NaN               NaN         NaN               NaN
+rnn                0.0190            0.0569             0.0195              0.9729           NaN                   NaN          NaN               NaN         NaN               NaN
+branch_lstm        0.0018            0.0054             0.0019              0.9729           NaN                   NaN          NaN               NaN         NaN               NaN
+prop_gnn           0.0307            0.0921             0.0316              0.9729           NaN                   NaN          NaN               NaN         NaN               NaN
+temp_gnn           0.0099            0.0271             0.0102              0.9729           NaN                   NaN          NaN               NaN         NaN               NaN
+source_only        0.0000            0.0000             0.0000              0.9729        0.0000                0.0000       0.0000            0.6519      0.0000            0.0000
+bert_early         0.0000            0.0000             0.0000              0.9729        0.0038                0.0039       0.0048            0.4899      0.0081            0.0102
+no_contrastive     0.0009            0.0027             0.0009              0.9729        0.0073                0.0075       0.0088            0.5096      0.0150            0.0181
+no_pairing         0.0009            0.0027             0.0009              0.9729        0.0066                0.0068       0.0085            0.9612      0.0069            0.0088
+proposed           0.0027            0.0081             0.0028              0.9729        0.0053                0.0055       0.0071            0.9651      0.0055            0.0073
+(flip_rate_changed / consec_drift_changed: only pairs of observation times at which new retweets arrived; final_drift: cosine distance to the representation at the last stability time (30 min); norm_* = drift / inter-event distance)
+
+=== tableC_label_free_commitment ===
+                commit_time  committed  dec_acc  dec_f1
+run                                                    
+cnn_text             24.106      0.203    0.810   0.875
+rnn                  27.916      0.122    0.732   0.800
+branch_lstm           8.098      0.791    0.810   0.875
+prop_gnn             18.016      0.415    0.783   0.851
+temp_gnn             10.997      0.656    0.824   0.874
+source_only           2.650      0.943    0.897   0.932
+bert_early            2.729      0.940    0.883   0.924
+no_contrastive        3.220      0.924    0.892   0.928
+no_pairing           13.756      0.561    0.916   0.942
+proposed              9.902      0.696    0.908   0.938
+
+=== tableD_F1_first_k_retweets ===
+                f1_first1  f1_first3  f1_first5  f1_first10
+run                                                        
+cnn_text            0.875      0.875      0.875       0.875
+rnn                 0.852      0.856      0.835       0.787
+branch_lstm         0.865      0.867      0.869       0.869
+prop_gnn            0.851      0.854      0.854       0.858
+temp_gnn            0.859      0.870      0.874       0.878
+source_only         0.932      0.932      0.932       0.932
+bert_early          0.924      0.924      0.924       0.924
+no_contrastive      0.923      0.923      0.923       0.923
+no_pairing          0.942      0.942      0.942       0.942
+proposed            0.938      0.938      0.938       0.938
+
+=== tableE_F1_by_observation_time ===
+                f1_t1  f1_t2  f1_t5  f1_t10  f1_t15  f1_t20  f1_t30
+run                                                                
+cnn_text        0.875  0.875  0.875   0.875   0.875   0.875   0.875
+rnn             0.788  0.759  0.762   0.796   0.796   0.798   0.800
+branch_lstm     0.871  0.873  0.875   0.873   0.875   0.875   0.875
+prop_gnn        0.871  0.874  0.856   0.826   0.812   0.798   0.791
+temp_gnn        0.868  0.871  0.859   0.857   0.866   0.863   0.867
+source_only     0.932  0.932  0.932   0.932   0.932   0.932   0.932
+bert_early      0.924  0.924  0.924   0.924   0.924   0.924   0.924
+no_contrastive  0.928  0.923  0.926   0.924   0.924   0.924   0.924
+no_pairing      0.954  0.946  0.944   0.942   0.942   0.942   0.942
+proposed        0.946  0.940  0.940   0.940   0.938   0.938   0.938
+
+=== tableF_sensitivity ===
+                          F1 (rumor)         macro-F1  TTD stable    flip  norm drift
+λ=0 (noise control)  0.9242 ± 0.0089  0.8478 ± 0.0209        4.32  0.0009      0.0150
+λ=0.1                0.9360 ± 0.0137  0.8763 ± 0.0275        3.76  0.0000      0.0066
+λ=0.3 (default)      0.9381 ± 0.0196  0.8787 ± 0.0362        3.70  0.0027      0.0055
+λ=0.5                0.9306 ± 0.0090  0.8655 ± 0.0140        3.99  0.0000      0.0031
+λ=1.0                0.9167 ± 0.0206  0.8444 ± 0.0359        4.54  0.0000      0.0019
+τ=0.1                0.9314 ± 0.0082  0.8624 ± 0.0172        4.00  0.0018      0.0041
+τ=0.3                0.9268 ± 0.0057  0.8590 ± 0.0146        4.21  0.0036      0.0034
+τ=0.5 (default)      0.9381 ± 0.0196  0.8787 ± 0.0362        3.70  0.0027      0.0055
+τ=1.0                0.9368 ± 0.0108  0.8735 ± 0.0246        3.75  0.0009      0.0059
+Rumor-F1 range over all lambda / tau settings: 0.9167-0.9381 (span 0.0214); seed-to-seed std of the default model: 0.0196
+
+=== tableG_ttd_decomposition ===
+                ttd_first  ttd_first_undet_part  ttd_first_detected  cov_first  ttd_stable  ttd_stable_undet_part  ttd_stable_detected  cov_stable
+run                                                                                                                                               
+cnn_text            6.501                 5.691               1.000      0.810       6.501                  5.691                1.000       0.810
+rnn                 7.650                 6.504               1.469      0.783       9.344                  8.049                1.775       0.732
+branch_lstm         6.474                 5.610               1.062      0.813       6.553                  5.691                1.063       0.810
+prop_gnn            4.813                 3.740               1.227      0.875       9.528                  8.618                1.282       0.713
+temp_gnn            5.322                 4.146               1.366      0.862       6.721                  5.528                1.459       0.816
+source_only         3.986                 3.089               1.000      0.897       3.986                  3.089                1.000       0.897
+bert_early          4.379                 3.496               1.000      0.883       4.379                  3.496                1.000       0.883
+no_contrastive      4.076                 3.171               1.012      0.894       4.322                  3.415                1.025       0.886
+no_pairing          2.965                 2.033               1.000      0.932       3.436                  2.520                1.000       0.916
+proposed            3.304                 2.358               1.027      0.921       3.696                  2.764                1.027       0.908
+(ttd_*_undet_part = minutes of the mean TTD contributed by undetected events, which are assigned W = 30; ttd_*_detected = mean TTD among detected events only)
+
+=== majority_class_reference ===
+                  accuracy  rumor_F1  macro_F1
+predictor                                     
+always rumor         0.748    0.8558    0.4279
+always non-rumor     0.252    0.0000    0.2013
+
+=== tableH_dataset_statistics ===
+                                                                                value
+events                                                                            818
+rumor (true+false+unverified)                                                     613
+non-rumor                                                                         205
+retweets per event, whole cascade: mean                                         424.2
+  median                                                                        104.0
+retweets per event within 30 min: mean                                          155.9
+events with >= 1 retweet within 30 min (%)                                       97.7
+events with more than 50 retweets in 30 min (baseline cap, %)                    74.4
+reply text available                                           no (source tweet only)
+
+=== tableH_split_counts ===
+       rumor  non_rumor  total
+train    429        143    572
+val       92         31    123
+test      92         31    123
+
+=== tableH_training_configuration ===
+                                                                                                  value
+encoder                                                                               bert-base-uncased
+epochs                                                                                               20
+batch size (events)                                                                                  16
+max tokens per post                                                                                  64
+optimiser                                                                                         AdamW
+learning rate                                                                                   0.00002
+weight decay                                                                                       0.01
+grad clip                                                                                           1.0
+warm-up ratio                                                                                      0.06
+lambda                                                                                              0.3
+tau                                                                                                 0.5
+aggregation                                                                                        mean
+window W (min)                                                                                       30
+training seeds                                                                             [42, 43, 44]
+split                                                                      stratified 70/15/15, seed 42
+epoch selection                                                       best validation rumor-F1 at t = W
+class weighting                                             pos_weight = n_neg / n_pos (training split)
+baselines            from scratch, Adam lr 0.001, <= 30 epochs, early stop on val macro-F1 (patience 5)
+
+=== table6_seed_level_ttests ===
+                   comparison    metric   delta        t       p
+0         proposed - cnn_text        f1  0.0634   2.9944  0.0958
+1         proposed - cnn_text  macro_f1  0.1440   3.0481  0.0929
+2              proposed - rnn        f1  0.1383   5.8920  0.0276
+3              proposed - rnn  macro_f1  0.1900  15.1619  0.0043
+4      proposed - branch_lstm        f1  0.0634   4.1829  0.0527
+5      proposed - branch_lstm  macro_f1  0.1383   3.6207  0.0685
+6         proposed - prop_gnn        f1  0.1472   4.7027  0.0424
+7         proposed - prop_gnn  macro_f1  0.2136   3.6613  0.0672
+8         proposed - temp_gnn        f1  0.0711   2.3308  0.1451
+9         proposed - temp_gnn  macro_f1  0.0957   2.2120  0.1575
+10     proposed - source_only        f1  0.0064   0.4687  0.6854
+11     proposed - source_only  macro_f1  0.0177   0.5854  0.6175
+12      proposed - bert_early        f1  0.0142   0.8344  0.4918
+13      proposed - bert_early  macro_f1  0.0416   1.3115  0.3200
+14  proposed - no_contrastive        f1  0.0139   1.0487  0.4044
+15  proposed - no_contrastive  macro_f1  0.0309   1.3431  0.3114
+16      proposed - no_pairing        f1 -0.0043  -1.3806  0.3015
+17      proposed - no_pairing  macro_f1 -0.0147  -2.2108  0.1576
+
+=== table_event_level_tests ===
+                       family                    comparison     dF1           dF1_CI   dF1_p  dF1_p_holm  dMacroF1      dMacroF1_CI  dMacroF1_p  dMacroF1_p_holm
+0   among BERT-based variants         proposed - no_pairing -0.0150  [-0.039, 0.007]  0.3738      1.0000   -0.0371  [-0.092, 0.008]      0.1286           0.5144
+1   among BERT-based variants     proposed - no_contrastive  0.0101  [-0.010, 0.032]  0.6278      1.0000    0.0250  [-0.022, 0.079]      0.6278           1.0000
+2   among BERT-based variants         proposed - bert_early  0.0093  [-0.011, 0.031]  0.6298      1.0000    0.0285  [-0.015, 0.082]      0.2424           0.7272
+3   among BERT-based variants   no_pairing - no_contrastive  0.0251  [-0.001, 0.053]  0.1286      0.7716    0.0621   [0.008, 0.124]      0.0318           0.1908
+4   among BERT-based variants       no_pairing - bert_early  0.0243  [-0.003, 0.058]  0.1806      0.9030    0.0656   [0.004, 0.140]      0.0398           0.1990
+5   among BERT-based variants   no_contrastive - bert_early -0.0007  [-0.021, 0.019]  1.0000      1.0000    0.0035  [-0.043, 0.052]      1.0000           1.0000
+6              vs source-only      bert_early - source_only  0.0015  [-0.024, 0.028]  0.8100      1.0000   -0.0067  [-0.065, 0.048]      0.8100           1.0000
+7              vs source-only  no_contrastive - source_only  0.0008  [-0.021, 0.022]  1.0000      1.0000   -0.0032  [-0.052, 0.045]      1.0000           1.0000
+8              vs source-only      no_pairing - source_only  0.0258   [0.005, 0.052]  0.0586      0.2344    0.0589   [0.012, 0.114]      0.0586           0.2344
+9              vs source-only        proposed - source_only  0.0108  [-0.011, 0.036]  0.5322      1.0000    0.0218  [-0.034, 0.082]      0.6938           1.0000
+10               vs baselines           proposed - cnn_text  0.0390   [0.003, 0.080]  0.0540      0.2700    0.1086   [0.020, 0.206]      0.0188           0.1504
+11               vs baselines                proposed - rnn  0.0757   [0.022, 0.132]  0.0060      0.0480    0.1526   [0.047, 0.261]      0.0076           0.0760
+12               vs baselines        proposed - branch_lstm  0.0469   [0.007, 0.088]  0.0300      0.1800    0.1057   [0.018, 0.196]      0.0306           0.2142
+13               vs baselines           proposed - prop_gnn  0.1113   [0.051, 0.180]  0.0008      0.0080    0.1362   [0.039, 0.237]      0.0086           0.0774
+14               vs baselines           proposed - temp_gnn  0.0452  [-0.003, 0.099]  0.0840      0.3360    0.0541  [-0.038, 0.148]      0.2344           0.5864
+15               vs baselines         bert_early - cnn_text  0.0297  [-0.007, 0.070]  0.1900      0.3800    0.0800  [-0.012, 0.182]      0.1466           0.5864
+16               vs baselines              bert_early - rnn  0.0664   [0.017, 0.120]  0.0118      0.0826    0.1241   [0.017, 0.235]      0.0312           0.2142
+17               vs baselines      bert_early - branch_lstm  0.0376  [-0.005, 0.084]  0.0928      0.3360    0.0772  [-0.025, 0.187]      0.1764           0.5864
+18               vs baselines         bert_early - prop_gnn  0.1019   [0.038, 0.175]  0.0044      0.0396    0.1077  [-0.001, 0.219]      0.0650           0.3250
+19               vs baselines         bert_early - temp_gnn  0.0359  [-0.016, 0.094]  0.2080      0.3800    0.0255  [-0.071, 0.125]      0.6520           0.6520
+Event-level tests treat the 123 test events as the only source of uncertainty (no training-seed variability); the seed-level t-tests use n = 3.
+
+Identical test predictions at t = W (seed 42): none
+
+====================================================================================================
+CLAIM CHECK -- statements about Twitter16 that the results above do / do not support
+====================================================================================================
+* rumor-class F1: best of all 10 methods = No temporal pairing (0.9425); best BERT-based = No temporal pairing; Proposed ranks 2 of 10 overall and 2 of 5 among BERT-based variants.
+* macro-F1: best of all 10 methods = No temporal pairing (0.8934); best BERT-based = No temporal pairing; Proposed ranks 2 of 10 overall and 2 of 5 among BERT-based variants.
+* AUC: best of all 10 methods = No temporal pairing (0.9429); best BERT-based = No temporal pairing; Proposed ranks 2 of 10 overall and 2 of 5 among BERT-based variants.
+* first TTD (lower is better): best of all 10 methods = No temporal pairing (2.9648); best BERT-based = No temporal pairing; Proposed ranks 2 of 10 overall and 2 of 5 among BERT-based variants.
+* stable TTD (lower is better): best of all 10 methods = No temporal pairing (3.4363); best BERT-based = No temporal pairing; Proposed ranks 2 of 10 overall and 2 of 5 among BERT-based variants.
+* Event-level tests: 3 of 20 comparisons are significant after Holm correction (alpha = 0.05): proposed - rnn; proposed - prop_gnn; bert_early - prop_gnn.
+    proposed - no_pairing            dF1 -0.0150 [-0.039, 0.007] Holm p=1.000 | dMacro-F1 -0.0371 [-0.092, 0.008] Holm p=0.514
+    proposed - no_contrastive        dF1 +0.0101 [-0.010, 0.032] Holm p=1.000 | dMacro-F1 +0.0250 [-0.022, 0.079] Holm p=1.000
+    proposed - bert_early            dF1 +0.0093 [-0.011, 0.031] Holm p=1.000 | dMacro-F1 +0.0285 [-0.015, 0.082] Holm p=0.727
+    proposed - source_only           dF1 +0.0108 [-0.011, 0.036] Holm p=1.000 | dMacro-F1 +0.0218 [-0.034, 0.082] Holm p=1.000
+    proposed - cnn_text              dF1 +0.0390 [0.003, 0.080] Holm p=0.270 | dMacro-F1 +0.1086 [0.020, 0.206] Holm p=0.150
+    proposed - rnn                   dF1 +0.0757 [0.022, 0.132] Holm p=0.048 | dMacro-F1 +0.1526 [0.047, 0.261] Holm p=0.076
+    proposed - branch_lstm           dF1 +0.0469 [0.007, 0.088] Holm p=0.180 | dMacro-F1 +0.1057 [0.018, 0.196] Holm p=0.214
+    proposed - prop_gnn              dF1 +0.1113 [0.051, 0.180] Holm p=0.008 | dMacro-F1 +0.1362 [0.039, 0.237] Holm p=0.077
+    proposed - temp_gnn              dF1 +0.0452 [-0.003, 0.099] Holm p=0.336 | dMacro-F1 +0.0541 [-0.038, 0.148] Holm p=0.586
+* Proposed vs Source-only BERT: rumor-F1 +0.0064, macro-F1 +0.0177 -> Proposed is higher in rumor-F1; compare with the p-values above before writing 'outperforms'.
+* Proposed vs BERT-Early: rumor-F1 +0.0142, macro-F1 +0.0416 -> Proposed is higher in rumor-F1; compare with the p-values above before writing 'outperforms'.
+* Proposed vs No contrastive loss (λ=0): rumor-F1 +0.0139, macro-F1 +0.0309 -> Proposed is higher in rumor-F1; compare with the p-values above before writing 'outperforms'.
+* Proposed vs No temporal pairing: rumor-F1 -0.0043, macro-F1 -0.0147 -> Proposed is LOWER in rumor-F1; compare with the p-values above before writing 'outperforms'.
+* Ablation 'No contrastive loss (λ=0)': F1 0.9242 vs full 0.9381 -> removing it LOWERS F1; first TTD 4.08 vs 3.30 min.
+* Ablation 'No temporal pairing': F1 0.9425 vs full 0.9381 -> removing it does NOT lower F1; first TTD 2.96 vs 3.30 min.
+* Stability among BERT-based variants with retweet input: lowest flip rate = BERT-Early (0.0000); lowest normalised drift = Proposed (0.0055). Proposed: flip 0.0027, normalised drift 0.0055. (With 123 test events and 3 checkpoint pairs, a flip rate of 0.0027 is ONE event: do not interpret flip differences this small.)
+* Does more information help? F1 at t=1 vs t=30 min (mean of seeds): Source-only BERT 0.932 -> 0.932; BERT-Early 0.924 -> 0.924; No contrastive loss (λ=0) 0.928 -> 0.924; No temporal pairing 0.954 -> 0.942; Proposed 0.946 -> 0.938
+* First-k retweets: the largest change in F1 across k in [1, 3, 5, 10] for any BERT variant is 0.0000 -> the reply/retweet count has essentially no effect; say so, and say that the data contain no reply text.
+* Majority-class reference: always 'rumor' gives rumor-F1 0.8558 and macro-F1 0.4279 -> report macro-F1 next to F1.
+* Mean TTD largely mirrors coverage (undetected events count as W = 30 min): see tableG_ttd_decomposition.
+* Not claimable from this notebook: the withdrawn single-run rows (encoder, aggregation, negative sampling, window sweep) -- state in the paper that they were withdrawn.
+
+====================================================================================================
+LATEX (also saved to latex_tables.tex)
+====================================================================================================
+\begin{table}[H]
+\centering
+\caption{Event-level partition of Twitter16 (stratified 70/15/15, seed 42).}
+\label{tab:t16_split}
+\small
+\begin{tabular}{lccc}
+\toprule
+Split & Rumor (1) & Non-rumor (0) & Total \\
+\midrule
+Train & 429 & 143 & 572 \\
+Val & 92 & 31 & 123 \\
+Test & 92 & 31 & 123 \\
+Total & 613 & 205 & 818 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16 under the causal protocol (window 30 min, same test events for every method; mean of three seeds; F1 is the rumor-class F1). TTD is the first TTD with cap 30 min; Cov. is the fraction of events detected. Best value per column in bold.}
+\label{tab:t16_baselines}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Method & Acc. & Prec. & Rec. & F1 & Macro-F1 & TTD (min) & Cov. \\
+\midrule
+CNN-Text & 0.8103 & 0.8629 & 0.8913 & 0.8747 & 0.7347 & 6.50 & 0.810 \\
+RNN (GRU) & 0.7317 & 0.8953 & 0.7319 & 0.7998 & 0.6886 & 7.65 & 0.783 \\
+Branch-LSTM & 0.8103 & 0.8666 & 0.8841 & 0.8747 & 0.7404 & 6.47 & 0.813 \\
+Propagation-GNN & 0.7127 & 0.8719 & 0.7246 & 0.7909 & 0.6651 & 4.81 & 0.875 \\
+Temporal-GNN & 0.8157 & 0.9363 & 0.8080 & 0.8670 & 0.7830 & 5.32 & 0.862 \\
+Source-only BERT & 0.8970 & 0.9254 & 0.9384 & 0.9317 & 0.8610 & 3.99 & 0.897 \\
+BERT-Early & 0.8835 & 0.9035 & \textbf{0.9457} & 0.9239 & 0.8371 & 4.38 & 0.883 \\
+No contrastive loss ($\lambda=0$) & 0.8862 & 0.9210 & 0.9275 & 0.9242 & 0.8478 & 4.08 & 0.894 \\
+No temporal pairing & \textbf{0.9160} & \textbf{0.9657} & 0.9203 & \textbf{0.9425} & \textbf{0.8934} & \textbf{2.96} & \textbf{0.932} \\
+Proposed & 0.9079 & 0.9419 & 0.9348 & 0.9381 & 0.8787 & 3.30 & 0.921 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16 component ablation (three seeds, sample standard deviation; matched 20-epoch runs; TTD in minutes with cap 30 min).}
+\label{tab:t16_ablation}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Method & Acc. & F1 & Macro-F1 & TTD first & TTD stable & Cov. first & Cov. stable \\
+\midrule
+Source-only BERT & 0.8970 $\pm$ 0.0094 & 0.9317 $\pm$ 0.0054 & 0.8610 $\pm$ 0.0166 & 3.99 & 3.99 & 0.897 & 0.897 \\
+BERT-Early & 0.8835 $\pm$ 0.0169 & 0.9239 $\pm$ 0.0107 & 0.8371 $\pm$ 0.0272 & 4.38 & 4.38 & 0.883 & 0.883 \\
+No contrastive loss ($\lambda=0$) & 0.8862 $\pm$ 0.0141 & 0.9242 $\pm$ 0.0089 & 0.8478 $\pm$ 0.0209 & 4.08 & 4.32 & 0.894 & 0.886 \\
+No temporal pairing & 0.9160 $\pm$ 0.0205 & \textbf{0.9425 $\pm$ 0.0142} & \textbf{0.8934 $\pm$ 0.0254} & \textbf{2.96} & \textbf{3.44} & \textbf{0.932} & \textbf{0.916} \\
+Proposed & 0.9079 $\pm$ 0.0286 & 0.9381 $\pm$ 0.0196 & 0.8787 $\pm$ 0.0362 & 3.30 & 3.70 & 0.921 & 0.908 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: prediction flips and representation drift between 5, 10, 20 and 30 min (mean of three seeds). Normalised drift = consecutive drift / inter-event distance.}
+\label{tab:t16_stability}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Method & Flip rate & Events $\geq$1 flip & Consec. drift & Drift to final & Inter-event dist. & Norm. drift \\
+\midrule
+Source-only BERT & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.652 & 0.0000 \\
+BERT-Early & 0.0000 & 0.0000 & 0.0038 & 0.0048 & 0.490 & 0.0081 \\
+No contrastive loss ($\lambda=0$) & 0.0009 & 0.0027 & 0.0073 & 0.0088 & 0.510 & 0.0150 \\
+No temporal pairing & 0.0009 & 0.0027 & 0.0066 & 0.0085 & 0.961 & 0.0069 \\
+Proposed & 0.0027 & 0.0081 & 0.0053 & 0.0071 & 0.965 & 0.0055 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: label-free commitment (confidence $\geq 0.90$): mean commit time in minutes, fraction of events that reach the threshold, and accuracy and F1 of the resulting decisions.}
+\label{tab:t16_commit}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Method & Commit time & Committed & Dec. acc. & Dec. F1 \\
+\midrule
+CNN-Text & 24.11 & 0.203 & 0.810 & 0.875 \\
+RNN (GRU) & 27.92 & 0.122 & 0.732 & 0.800 \\
+Branch-LSTM & 8.10 & 0.791 & 0.810 & 0.875 \\
+Propagation-GNN & 18.02 & 0.415 & 0.783 & 0.851 \\
+Temporal-GNN & 11.00 & 0.656 & 0.824 & 0.874 \\
+Source-only BERT & 2.65 & 0.943 & 0.897 & 0.932 \\
+BERT-Early & 2.73 & 0.940 & 0.883 & 0.924 \\
+No contrastive loss ($\lambda=0$) & 3.22 & 0.924 & 0.892 & 0.928 \\
+No temporal pairing & 13.76 & 0.561 & 0.916 & 0.942 \\
+Proposed & 9.90 & 0.696 & 0.908 & 0.938 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: rumor-class F1 when the trained models observe the first $t$ minutes (mean of three seeds).}
+\label{tab:t16_obs_time}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Method & 1 min & 2 min & 5 min & 10 min & 15 min & 20 min & 30 min \\
+\midrule
+CNN-Text & 0.875 & 0.875 & 0.875 & 0.875 & 0.875 & 0.875 & 0.875 \\
+RNN (GRU) & 0.788 & 0.759 & 0.762 & 0.796 & 0.796 & 0.798 & 0.800 \\
+Branch-LSTM & 0.871 & 0.873 & 0.875 & 0.873 & 0.875 & 0.875 & 0.875 \\
+Propagation-GNN & 0.871 & 0.874 & 0.856 & 0.826 & 0.812 & 0.798 & 0.791 \\
+Temporal-GNN & 0.868 & 0.871 & 0.859 & 0.857 & 0.866 & 0.863 & 0.867 \\
+Source-only BERT & 0.932 & 0.932 & 0.932 & 0.932 & 0.932 & 0.932 & 0.932 \\
+BERT-Early & 0.924 & 0.924 & 0.924 & 0.924 & 0.924 & 0.924 & 0.924 \\
+No contrastive loss ($\lambda=0$) & 0.928 & 0.923 & 0.926 & 0.924 & 0.924 & 0.924 & 0.924 \\
+No temporal pairing & 0.954 & 0.946 & 0.944 & 0.942 & 0.942 & 0.942 & 0.942 \\
+Proposed & 0.946 & 0.940 & 0.940 & 0.940 & 0.938 & 0.938 & 0.938 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: rumor-class F1 using only the first $k$ retweets inside the window (mean of three seeds).}
+\label{tab:t16_firstk}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Method & first 1 & first 3 & first 5 & first 10 \\
+\midrule
+CNN-Text & 0.875 & 0.875 & 0.875 & 0.875 \\
+RNN (GRU) & 0.852 & 0.856 & 0.835 & 0.787 \\
+Branch-LSTM & 0.865 & 0.867 & 0.869 & 0.869 \\
+Propagation-GNN & 0.851 & 0.854 & 0.854 & 0.858 \\
+Temporal-GNN & 0.859 & 0.870 & 0.874 & 0.878 \\
+Source-only BERT & 0.932 & 0.932 & 0.932 & 0.932 \\
+BERT-Early & 0.924 & 0.924 & 0.924 & 0.924 \\
+No contrastive loss ($\lambda=0$) & 0.923 & 0.923 & 0.923 & 0.923 \\
+No temporal pairing & 0.942 & 0.942 & 0.942 & 0.942 \\
+Proposed & 0.938 & 0.938 & 0.938 & 0.938 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: sensitivity to $\lambda$ (at $\tau=0.5$) and $\tau$ (at $\lambda=0.3$); mean of three seeds. Defaults marked with *.}
+\label{tab:t16_sensitivity}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Setting & F1 & Macro-F1 & TTD stable & Flip & Norm. drift \\
+\midrule
+$\lambda$=0 & 0.9242 $\pm$ 0.0089 & 0.8478 $\pm$ 0.0209 & 4.32 & 0.0009 & 0.0150 \\
+$\lambda$=0.1 & 0.9360 $\pm$ 0.0137 & 0.8763 $\pm$ 0.0275 & 3.76 & 0.0000 & 0.0066 \\
+$\lambda$=0.3* & 0.9381 $\pm$ 0.0196 & 0.8787 $\pm$ 0.0362 & 3.70 & 0.0027 & 0.0055 \\
+$\lambda$=0.5 & 0.9306 $\pm$ 0.0090 & 0.8655 $\pm$ 0.0140 & 3.99 & 0.0000 & 0.0031 \\
+$\lambda$=1.0 & 0.9167 $\pm$ 0.0206 & 0.8444 $\pm$ 0.0359 & 4.54 & 0.0000 & 0.0019 \\
+$\tau$=0.1 & 0.9314 $\pm$ 0.0082 & 0.8624 $\pm$ 0.0172 & 4.00 & 0.0018 & 0.0041 \\
+$\tau$=0.3 & 0.9268 $\pm$ 0.0057 & 0.8590 $\pm$ 0.0146 & 4.21 & 0.0036 & 0.0034 \\
+$\tau$=0.5* & 0.9381 $\pm$ 0.0196 & 0.8787 $\pm$ 0.0362 & 3.70 & 0.0027 & 0.0055 \\
+$\tau$=1.0 & 0.9368 $\pm$ 0.0108 & 0.8735 $\pm$ 0.0246 & 3.75 & 0.0009 & 0.0059 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: paired two-tailed $t$ tests over the three training seeds (proposed minus comparator).}
+\label{tab:t16_ttests}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Comparison & Metric & $\Delta$ & $t$ & $p$ \\
+\midrule
+Proposed vs cnn\_text & F1 & +0.0634 & 2.994 & 0.096 \\
+Proposed vs cnn\_text & macro-F1 & +0.1440 & 3.048 & 0.093 \\
+Proposed vs rnn & F1 & +0.1383 & 5.892 & 0.028 \\
+Proposed vs rnn & macro-F1 & +0.1900 & 15.162 & 0.004 \\
+Proposed vs branch\_lstm & F1 & +0.0634 & 4.183 & 0.053 \\
+Proposed vs branch\_lstm & macro-F1 & +0.1383 & 3.621 & 0.069 \\
+Proposed vs prop\_gnn & F1 & +0.1472 & 4.703 & 0.042 \\
+Proposed vs prop\_gnn & macro-F1 & +0.2136 & 3.661 & 0.067 \\
+Proposed vs temp\_gnn & F1 & +0.0711 & 2.331 & 0.145 \\
+Proposed vs temp\_gnn & macro-F1 & +0.0957 & 2.212 & 0.157 \\
+Proposed vs source\_only & F1 & +0.0064 & 0.469 & 0.685 \\
+Proposed vs source\_only & macro-F1 & +0.0177 & 0.585 & 0.618 \\
+Proposed vs bert\_early & F1 & +0.0142 & 0.834 & 0.492 \\
+Proposed vs bert\_early & macro-F1 & +0.0416 & 1.312 & 0.320 \\
+Proposed vs no\_contrastive & F1 & +0.0139 & 1.049 & 0.404 \\
+Proposed vs no\_contrastive & macro-F1 & +0.0309 & 1.343 & 0.311 \\
+Proposed vs no\_pairing & F1 & -0.0043 & -1.381 & 0.301 \\
+Proposed vs no\_pairing & macro-F1 & -0.0147 & -2.211 & 0.158 \\
+\bottomrule
+\end{tabular}
+\end{table}

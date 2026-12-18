@@ -1,0 +1,21 @@
+,family,comparison,dF1,dF1_CI,dF1_p,dF1_p_holm,dMacroF1,dMacroF1_CI,dMacroF1_p,dMacroF1_p_holm
+0,among BERT-based variants,proposed - no_pairing,-0.015,"[-0.039, 0.007]",0.3738,1.0,-0.0371,"[-0.092, 0.008]",0.1286,0.5144
+1,among BERT-based variants,proposed - no_contrastive,0.0101,"[-0.010, 0.032]",0.6278,1.0,0.025,"[-0.022, 0.079]",0.6278,1.0
+2,among BERT-based variants,proposed - bert_early,0.0093,"[-0.011, 0.031]",0.6298,1.0,0.0285,"[-0.015, 0.082]",0.2424,0.7272
+3,among BERT-based variants,no_pairing - no_contrastive,0.0251,"[-0.001, 0.053]",0.1286,0.7716,0.0621,"[0.008, 0.124]",0.0318,0.1908
+4,among BERT-based variants,no_pairing - bert_early,0.0243,"[-0.003, 0.058]",0.1806,0.903,0.0656,"[0.004, 0.140]",0.0398,0.199
+5,among BERT-based variants,no_contrastive - bert_early,-0.0007,"[-0.021, 0.019]",1.0,1.0,0.0035,"[-0.043, 0.052]",1.0,1.0
+6,vs source-only,bert_early - source_only,0.0015,"[-0.024, 0.028]",0.81,1.0,-0.0067,"[-0.065, 0.048]",0.81,1.0
+7,vs source-only,no_contrastive - source_only,0.0008,"[-0.021, 0.022]",1.0,1.0,-0.0032,"[-0.052, 0.045]",1.0,1.0
+8,vs source-only,no_pairing - source_only,0.0258,"[0.005, 0.052]",0.0586,0.2344,0.0589,"[0.012, 0.114]",0.0586,0.2344
+9,vs source-only,proposed - source_only,0.0108,"[-0.011, 0.036]",0.5322,1.0,0.0218,"[-0.034, 0.082]",0.6938,1.0
+10,vs baselines,proposed - cnn_text,0.039,"[0.003, 0.080]",0.054,0.27,0.1086,"[0.020, 0.206]",0.0188,0.1504
+11,vs baselines,proposed - rnn,0.0757,"[0.022, 0.132]",0.006,0.048,0.1526,"[0.047, 0.261]",0.0076,0.076
+12,vs baselines,proposed - branch_lstm,0.0469,"[0.007, 0.088]",0.03,0.18,0.1057,"[0.018, 0.196]",0.0306,0.2142
+13,vs baselines,proposed - prop_gnn,0.1113,"[0.051, 0.180]",0.0008,0.008,0.1362,"[0.039, 0.237]",0.0086,0.0774
+14,vs baselines,proposed - temp_gnn,0.0452,"[-0.003, 0.099]",0.084,0.336,0.0541,"[-0.038, 0.148]",0.2344,0.5864
+15,vs baselines,bert_early - cnn_text,0.0297,"[-0.007, 0.070]",0.19,0.38,0.08,"[-0.012, 0.182]",0.1466,0.5864
+16,vs baselines,bert_early - rnn,0.0664,"[0.017, 0.120]",0.0118,0.0826,0.1241,"[0.017, 0.235]",0.0312,0.2142
+17,vs baselines,bert_early - branch_lstm,0.0376,"[-0.005, 0.084]",0.0928,0.336,0.0772,"[-0.025, 0.187]",0.1764,0.5864
+18,vs baselines,bert_early - prop_gnn,0.1019,"[0.038, 0.175]",0.0044,0.0396,0.1077,"[-0.001, 0.219]",0.065,0.325
+19,vs baselines,bert_early - temp_gnn,0.0359,"[-0.016, 0.094]",0.208,0.38,0.0255,"[-0.071, 0.125]",0.652,0.652

@@ -1,0 +1,19 @@
+,value
+encoder,bert-base-uncased
+epochs,20
+batch size (events),16
+max tokens per post,64
+optimiser,AdamW
+learning rate,2e-05
+weight decay,0.01
+grad clip,1.0
+warm-up ratio,0.06
+lambda,0.3
+tau,0.5
+aggregation,mean
+window W (min),30
+training seeds,"[42, 43, 44]"
+split,"stratified 70/15/15, seed 42"
+epoch selection,best validation rumor-F1 at t = W
+class weighting,pos_weight = n_neg / n_pos (training split)
+baselines,"from scratch, Adam lr 0.001, <= 30 epochs, early stop on val macro-F1 (patience 5)"

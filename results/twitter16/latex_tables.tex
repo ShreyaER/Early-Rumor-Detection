@@ -1,0 +1,197 @@
+\begin{table}[H]
+\centering
+\caption{Event-level partition of Twitter16 (stratified 70/15/15, seed 42).}
+\label{tab:t16_split}
+\small
+\begin{tabular}{lccc}
+\toprule
+Split & Rumor (1) & Non-rumor (0) & Total \\
+\midrule
+Train & 429 & 143 & 572 \\
+Val & 92 & 31 & 123 \\
+Test & 92 & 31 & 123 \\
+Total & 613 & 205 & 818 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16 under the causal protocol (window 30 min, same test events for every method; mean of three seeds; F1 is the rumor-class F1). TTD is the first TTD with cap 30 min; Cov. is the fraction of events detected. Best value per column in bold.}
+\label{tab:t16_baselines}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Method & Acc. & Prec. & Rec. & F1 & Macro-F1 & TTD (min) & Cov. \\
+\midrule
+CNN-Text & 0.8103 & 0.8629 & 0.8913 & 0.8747 & 0.7347 & 6.50 & 0.810 \\
+RNN (GRU) & 0.7317 & 0.8953 & 0.7319 & 0.7998 & 0.6886 & 7.65 & 0.783 \\
+Branch-LSTM & 0.8103 & 0.8666 & 0.8841 & 0.8747 & 0.7404 & 6.47 & 0.813 \\
+Propagation-GNN & 0.7127 & 0.8719 & 0.7246 & 0.7909 & 0.6651 & 4.81 & 0.875 \\
+Temporal-GNN & 0.8157 & 0.9363 & 0.8080 & 0.8670 & 0.7830 & 5.32 & 0.862 \\
+Source-only BERT & 0.8970 & 0.9254 & 0.9384 & 0.9317 & 0.8610 & 3.99 & 0.897 \\
+BERT-Early & 0.8835 & 0.9035 & \textbf{0.9457} & 0.9239 & 0.8371 & 4.38 & 0.883 \\
+No contrastive loss ($\lambda=0$) & 0.8862 & 0.9210 & 0.9275 & 0.9242 & 0.8478 & 4.08 & 0.894 \\
+No temporal pairing & \textbf{0.9160} & \textbf{0.9657} & 0.9203 & \textbf{0.9425} & \textbf{0.8934} & \textbf{2.96} & \textbf{0.932} \\
+Proposed & 0.9079 & 0.9419 & 0.9348 & 0.9381 & 0.8787 & 3.30 & 0.921 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16 component ablation (three seeds, sample standard deviation; matched 20-epoch runs; TTD in minutes with cap 30 min).}
+\label{tab:t16_ablation}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Method & Acc. & F1 & Macro-F1 & TTD first & TTD stable & Cov. first & Cov. stable \\
+\midrule
+Source-only BERT & 0.8970 $\pm$ 0.0094 & 0.9317 $\pm$ 0.0054 & 0.8610 $\pm$ 0.0166 & 3.99 & 3.99 & 0.897 & 0.897 \\
+BERT-Early & 0.8835 $\pm$ 0.0169 & 0.9239 $\pm$ 0.0107 & 0.8371 $\pm$ 0.0272 & 4.38 & 4.38 & 0.883 & 0.883 \\
+No contrastive loss ($\lambda=0$) & 0.8862 $\pm$ 0.0141 & 0.9242 $\pm$ 0.0089 & 0.8478 $\pm$ 0.0209 & 4.08 & 4.32 & 0.894 & 0.886 \\
+No temporal pairing & 0.9160 $\pm$ 0.0205 & \textbf{0.9425 $\pm$ 0.0142} & \textbf{0.8934 $\pm$ 0.0254} & \textbf{2.96} & \textbf{3.44} & \textbf{0.932} & \textbf{0.916} \\
+Proposed & 0.9079 $\pm$ 0.0286 & 0.9381 $\pm$ 0.0196 & 0.8787 $\pm$ 0.0362 & 3.30 & 3.70 & 0.921 & 0.908 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: prediction flips and representation drift between 5, 10, 20 and 30 min (mean of three seeds). Normalised drift = consecutive drift / inter-event distance.}
+\label{tab:t16_stability}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Method & Flip rate & Events $\geq$1 flip & Consec. drift & Drift to final & Inter-event dist. & Norm. drift \\
+\midrule
+Source-only BERT & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.652 & 0.0000 \\
+BERT-Early & 0.0000 & 0.0000 & 0.0038 & 0.0048 & 0.490 & 0.0081 \\
+No contrastive loss ($\lambda=0$) & 0.0009 & 0.0027 & 0.0073 & 0.0088 & 0.510 & 0.0150 \\
+No temporal pairing & 0.0009 & 0.0027 & 0.0066 & 0.0085 & 0.961 & 0.0069 \\
+Proposed & 0.0027 & 0.0081 & 0.0053 & 0.0071 & 0.965 & 0.0055 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: label-free commitment (confidence $\geq 0.90$): mean commit time in minutes, fraction of events that reach the threshold, and accuracy and F1 of the resulting decisions.}
+\label{tab:t16_commit}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Method & Commit time & Committed & Dec. acc. & Dec. F1 \\
+\midrule
+CNN-Text & 24.11 & 0.203 & 0.810 & 0.875 \\
+RNN (GRU) & 27.92 & 0.122 & 0.732 & 0.800 \\
+Branch-LSTM & 8.10 & 0.791 & 0.810 & 0.875 \\
+Propagation-GNN & 18.02 & 0.415 & 0.783 & 0.851 \\
+Temporal-GNN & 11.00 & 0.656 & 0.824 & 0.874 \\
+Source-only BERT & 2.65 & 0.943 & 0.897 & 0.932 \\
+BERT-Early & 2.73 & 0.940 & 0.883 & 0.924 \\
+No contrastive loss ($\lambda=0$) & 3.22 & 0.924 & 0.892 & 0.928 \\
+No temporal pairing & 13.76 & 0.561 & 0.916 & 0.942 \\
+Proposed & 9.90 & 0.696 & 0.908 & 0.938 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: rumor-class F1 when the trained models observe the first $t$ minutes (mean of three seeds).}
+\label{tab:t16_obs_time}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Method & 1 min & 2 min & 5 min & 10 min & 15 min & 20 min & 30 min \\
+\midrule
+CNN-Text & 0.875 & 0.875 & 0.875 & 0.875 & 0.875 & 0.875 & 0.875 \\
+RNN (GRU) & 0.788 & 0.759 & 0.762 & 0.796 & 0.796 & 0.798 & 0.800 \\
+Branch-LSTM & 0.871 & 0.873 & 0.875 & 0.873 & 0.875 & 0.875 & 0.875 \\
+Propagation-GNN & 0.871 & 0.874 & 0.856 & 0.826 & 0.812 & 0.798 & 0.791 \\
+Temporal-GNN & 0.868 & 0.871 & 0.859 & 0.857 & 0.866 & 0.863 & 0.867 \\
+Source-only BERT & 0.932 & 0.932 & 0.932 & 0.932 & 0.932 & 0.932 & 0.932 \\
+BERT-Early & 0.924 & 0.924 & 0.924 & 0.924 & 0.924 & 0.924 & 0.924 \\
+No contrastive loss ($\lambda=0$) & 0.928 & 0.923 & 0.926 & 0.924 & 0.924 & 0.924 & 0.924 \\
+No temporal pairing & 0.954 & 0.946 & 0.944 & 0.942 & 0.942 & 0.942 & 0.942 \\
+Proposed & 0.946 & 0.940 & 0.940 & 0.940 & 0.938 & 0.938 & 0.938 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: rumor-class F1 using only the first $k$ retweets inside the window (mean of three seeds).}
+\label{tab:t16_firstk}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Method & first 1 & first 3 & first 5 & first 10 \\
+\midrule
+CNN-Text & 0.875 & 0.875 & 0.875 & 0.875 \\
+RNN (GRU) & 0.852 & 0.856 & 0.835 & 0.787 \\
+Branch-LSTM & 0.865 & 0.867 & 0.869 & 0.869 \\
+Propagation-GNN & 0.851 & 0.854 & 0.854 & 0.858 \\
+Temporal-GNN & 0.859 & 0.870 & 0.874 & 0.878 \\
+Source-only BERT & 0.932 & 0.932 & 0.932 & 0.932 \\
+BERT-Early & 0.924 & 0.924 & 0.924 & 0.924 \\
+No contrastive loss ($\lambda=0$) & 0.923 & 0.923 & 0.923 & 0.923 \\
+No temporal pairing & 0.942 & 0.942 & 0.942 & 0.942 \\
+Proposed & 0.938 & 0.938 & 0.938 & 0.938 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: sensitivity to $\lambda$ (at $\tau=0.5$) and $\tau$ (at $\lambda=0.3$); mean of three seeds. Defaults marked with *.}
+\label{tab:t16_sensitivity}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Setting & F1 & Macro-F1 & TTD stable & Flip & Norm. drift \\
+\midrule
+$\lambda$=0 & 0.9242 $\pm$ 0.0089 & 0.8478 $\pm$ 0.0209 & 4.32 & 0.0009 & 0.0150 \\
+$\lambda$=0.1 & 0.9360 $\pm$ 0.0137 & 0.8763 $\pm$ 0.0275 & 3.76 & 0.0000 & 0.0066 \\
+$\lambda$=0.3* & 0.9381 $\pm$ 0.0196 & 0.8787 $\pm$ 0.0362 & 3.70 & 0.0027 & 0.0055 \\
+$\lambda$=0.5 & 0.9306 $\pm$ 0.0090 & 0.8655 $\pm$ 0.0140 & 3.99 & 0.0000 & 0.0031 \\
+$\lambda$=1.0 & 0.9167 $\pm$ 0.0206 & 0.8444 $\pm$ 0.0359 & 4.54 & 0.0000 & 0.0019 \\
+$\tau$=0.1 & 0.9314 $\pm$ 0.0082 & 0.8624 $\pm$ 0.0172 & 4.00 & 0.0018 & 0.0041 \\
+$\tau$=0.3 & 0.9268 $\pm$ 0.0057 & 0.8590 $\pm$ 0.0146 & 4.21 & 0.0036 & 0.0034 \\
+$\tau$=0.5* & 0.9381 $\pm$ 0.0196 & 0.8787 $\pm$ 0.0362 & 3.70 & 0.0027 & 0.0055 \\
+$\tau$=1.0 & 0.9368 $\pm$ 0.0108 & 0.8735 $\pm$ 0.0246 & 3.75 & 0.0009 & 0.0059 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Twitter16: paired two-tailed $t$ tests over the three training seeds (proposed minus comparator).}
+\label{tab:t16_ttests}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Comparison & Metric & $\Delta$ & $t$ & $p$ \\
+\midrule
+Proposed vs cnn\_text & F1 & +0.0634 & 2.994 & 0.096 \\
+Proposed vs cnn\_text & macro-F1 & +0.1440 & 3.048 & 0.093 \\
+Proposed vs rnn & F1 & +0.1383 & 5.892 & 0.028 \\
+Proposed vs rnn & macro-F1 & +0.1900 & 15.162 & 0.004 \\
+Proposed vs branch\_lstm & F1 & +0.0634 & 4.183 & 0.053 \\
+Proposed vs branch\_lstm & macro-F1 & +0.1383 & 3.621 & 0.069 \\
+Proposed vs prop\_gnn & F1 & +0.1472 & 4.703 & 0.042 \\
+Proposed vs prop\_gnn & macro-F1 & +0.2136 & 3.661 & 0.067 \\
+Proposed vs temp\_gnn & F1 & +0.0711 & 2.331 & 0.145 \\
+Proposed vs temp\_gnn & macro-F1 & +0.0957 & 2.212 & 0.157 \\
+Proposed vs source\_only & F1 & +0.0064 & 0.469 & 0.685 \\
+Proposed vs source\_only & macro-F1 & +0.0177 & 0.585 & 0.618 \\
+Proposed vs bert\_early & F1 & +0.0142 & 0.834 & 0.492 \\
+Proposed vs bert\_early & macro-F1 & +0.0416 & 1.312 & 0.320 \\
+Proposed vs no\_contrastive & F1 & +0.0139 & 1.049 & 0.404 \\
+Proposed vs no\_contrastive & macro-F1 & +0.0309 & 1.343 & 0.311 \\
+Proposed vs no\_pairing & F1 & -0.0043 & -1.381 & 0.301 \\
+Proposed vs no\_pairing & macro-F1 & -0.0147 & -2.211 & 0.158 \\
+\bottomrule
+\end{tabular}
+\end{table}

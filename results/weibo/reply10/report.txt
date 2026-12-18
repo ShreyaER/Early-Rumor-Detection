@@ -1,0 +1,174 @@
+
+==========================================================================================
+weibo  settings: {'DATASET': 'weibo', 'ENCODER': 'bert-base-multilingual-cased', 'MAXN': 11, 'MAX_LEN': 64, 'BATCH': 16, 'EPOCHS': 5, 'PATIENCE': 2, 'LR': 2e-05, 'WD': 0.01, 'LAM': 0.3, 'TAU': 0.5, 'W': 30.0, 'OBS': [5, 10, 20, 30], 'SPLIT_SEED': 42, 'TEXT_KEY': 'text', 'SKIP_BARE_REPOSTS': True}
+==========================================================================================
+
+[TABLE: data split]   split | rumor | non-rumor | total
+  Train        1620   1646   3266
+  Validation    231    235    466
+  Test          462    470    932
+  Total        2313   2351   4664
+
+[TABLE: dataset statistics]
+  events=4664 (expected 4664)   rumor=2313 (expected 2313)   non-rumor=2351 (expected 2351)
+  replies per event (all time): mean=815.0 median=247 max=59317
+  replies within 30 min: mean=114.7 median=52   events with >=1: 0.945
+  bare reposts (no real text): 0.273 of all replies; skipped=True
+  replies actually read by the model (cap 10): mean=9.91
+  negative-delay records dropped: 1 in 1 events
+
+[INPUT CHECK] event 10031080900 label=0
+  visible at 5 min: 9 post(s)
+     t=   0.00  text='毛新宇 深情演唱新作《献给爷爷奶奶的歌》 http://t.cn/h1R0Rj'
+     t=   1.30  text='我工作，大家先看个乐儿吧，看我有感觉的请自觉汇报感受。'
+     t=   1.52  text='[汗]'
+     t=   1.75  text='笑而不语。。。。'
+     t=   1.77  text='在我看来，力推毛新宇，就是打压太子党的一种温柔方式。'
+     t=   1.85  text='除了你是毛主席的后代，你丫儿还有什么？'
+  visible at 30 min: 11 post(s)
+     t=   0.00  text='毛新宇 深情演唱新作《献给爷爷奶奶的歌》 http://t.cn/h1R0Rj'
+     t=   1.30  text='我工作，大家先看个乐儿吧，看我有感觉的请自觉汇报感受。'
+     t=   1.52  text='[汗]'
+     t=   1.75  text='笑而不语。。。。'
+     t=   1.77  text='在我看来，力推毛新宇，就是打压太子党的一种温柔方式。'
+     t=   1.85  text='除了你是毛主席的后代，你丫儿还有什么？'
+
+Tokenising ...
+
+[FLOOR] always predict majority class: Acc=0.5043 F1=0.0000 MacroF1=0.3352
+
+[TABLE: classification at W=30 min]
+  Method                                                   Acc              Prec               Rec                F1           MacroF1
+  CNN-Text (source text)                        0.8616±0.0081     0.8587±0.0110     0.8629±0.0123     0.8607±0.0081     0.8616±0.0081 
+  BERT (source text)                            0.9013±0.0127     0.8966±0.0382     0.9076±0.0368     0.9012±0.0116     0.9012±0.0127 
+  GRU (post sequence)                           0.8809±0.0103     0.8813±0.0106     0.8781±0.0174     0.8796±0.0109     0.8809±0.0104 
+  Branch-LSTM                                   0.8784±0.0059     0.8848±0.0224     0.8687±0.0276     0.8762±0.0067     0.8783±0.0059 
+  Propagation-GNN                               0.8777±0.0088     0.8744±0.0136     0.8802±0.0360     0.8769±0.0120     0.8776±0.0088 
+  Temporal-GNN                                  0.8859±0.0034     0.9032±0.0028     0.8622±0.0045     0.8822±0.0037     0.8858±0.0035 
+  BERT-Early (30-min snapshot)                  0.9088±0.0102     0.8889±0.0326     0.9343±0.0227     0.9105±0.0073     0.9087±0.0104 
+  lambda=0 (random horizons)                    0.9084±0.0115     0.8979±0.0322     0.9214±0.0227     0.9090±0.0098     0.9084±0.0115 
+  Without temporal pairing                      0.9102±0.0051     0.9138±0.0194     0.9048±0.0185     0.9090±0.0048     0.9102±0.0050 
+  Proposed                                      0.9088±0.0112     0.8982±0.0130     0.9206±0.0272     0.9091±0.0121     0.9088±0.0112 
+
+[TABLE: time to detection (uses true label) and coverage]
+  Method                                             TTD_first        TTD_stable         Cov_first        Cov_stable
+  CNN-Text (source text)                         4.152±0.243       4.152±0.243       0.862±0.008       0.862±0.008  
+  BERT (source text)                             2.961±0.380       2.961±0.380       0.901±0.013       0.901±0.013  
+  GRU (post sequence)                            2.457±0.187       4.783±0.201       0.953±0.008       0.881±0.010  
+  Branch-LSTM                                    1.668±0.066       4.783±0.190       0.963±0.002       0.878±0.006  
+  Propagation-GNN                                1.868±0.075       5.079±0.209       0.959±0.003       0.878±0.009  
+  Temporal-GNN                                   1.669±0.197       4.752±0.118       0.964±0.007       0.886±0.003  
+  BERT-Early (30-min snapshot)                   1.391±0.228       3.707±0.170       0.968±0.009       0.909±0.010  
+  lambda=0 (random horizons)                     1.282±0.146       3.593±0.235       0.968±0.005       0.908±0.011  
+  Without temporal pairing                       1.220±0.127       3.517±0.226       0.971±0.004       0.910±0.005  
+  Proposed                                       1.197±0.184       3.450±0.461       0.970±0.006       0.909±0.011  
+
+[TABLE: label-free commit rule (confidence >= 0.9)]
+  Method                                            Commit_min         Committed           Dec_Acc            Dec_F1
+  CNN-Text (source text)                         9.582±0.451       0.681±0.015       0.862±0.008       0.861±0.008  
+  BERT (source text)                             1.245±0.439       0.959±0.015       0.901±0.013       0.901±0.012  
+  GRU (post sequence)                            5.803±2.130       0.895±0.061       0.830±0.028       0.846±0.020  
+  Branch-LSTM                                    4.966±1.555       0.887±0.047       0.835±0.005       0.838±0.005  
+  Propagation-GNN                                0.618±0.050       0.991±0.001       0.726±0.004       0.769±0.005  
+  Temporal-GNN                                   1.385±0.243       0.975±0.008       0.770±0.008       0.793±0.009  
+  BERT-Early (30-min snapshot)                   0.320±0.281       0.993±0.006       0.832±0.019       0.839±0.017  
+  lambda=0 (random horizons)                     0.341±0.347       0.993±0.010       0.853±0.015       0.861±0.007  
+  Without temporal pairing                       1.192±0.997       0.967±0.031       0.883±0.012       0.883±0.014  
+  Proposed                                       1.630±0.943       0.954±0.028       0.881±0.011       0.884±0.012  
+
+[TABLE: F1 using first k replies]
+  Method                                                F1@k=1            F1@k=3            F1@k=5           F1@k=10
+  CNN-Text (source text)                         0.861±0.008       0.861±0.008       0.861±0.008       0.861±0.008  
+  BERT (source text)                             0.901±0.012       0.901±0.012       0.901±0.012       0.901±0.012  
+  GRU (post sequence)                            0.732±0.008       0.818±0.008       0.855±0.008       0.870±0.014  
+  Branch-LSTM                                    0.794±0.007       0.858±0.003       0.872±0.010       0.890±0.010  
+  Propagation-GNN                                0.791±0.006       0.830±0.008       0.846±0.007       0.888±0.007  
+  Temporal-GNN                                   0.796±0.012       0.839±0.006       0.868±0.008       0.903±0.003  
+  BERT-Early (30-min snapshot)                   0.866±0.008       0.881±0.000       0.890±0.001       0.917±0.009  
+  lambda=0 (random horizons)                     0.877±0.004       0.883±0.006       0.896±0.003       0.907±0.009  
+  Without temporal pairing                       0.877±0.015       0.890±0.015       0.895±0.008       0.911±0.009  
+  Proposed                                       0.879±0.022       0.888±0.025       0.898±0.017       0.909±0.013  
+
+[TABLE: prediction flips between [5, 10, 20, 30] min]
+  Method                                             Flip_rate    Events_flipped
+  CNN-Text (source text)                        0.0000±0.0000     0.0000±0.0000 
+  BERT (source text)                            0.0000±0.0000     0.0000±0.0000 
+  GRU (post sequence)                           0.0275±0.0043     0.0798±0.0097 
+  Branch-LSTM                                   0.0252±0.0038     0.0662±0.0118 
+  Propagation-GNN                               0.0322±0.0013     0.0826±0.0028 
+  Temporal-GNN                                  0.0300±0.0023     0.0783±0.0060 
+  BERT-Early (30-min snapshot)                  0.0230±0.0050     0.0594±0.0129 
+  lambda=0 (random horizons)                    0.0197±0.0028     0.0508±0.0081 
+  Without temporal pairing                      0.0205±0.0035     0.0547±0.0095 
+  Proposed                                      0.0180±0.0024     0.0476±0.0051 
+
+[TABLE: representation drift]  method | consecutive(all) | consecutive(changed) | to final | inter-event | consec/inter
+  BERT-Early (30-min snapshot)                 0.02771±0.00508     0.09180±0.01682     0.04141±0.00642     0.73160±0.10365     0.03773±0.00226  
+  lambda=0 (random horizons)                   0.02703±0.00207     0.08956±0.00686     0.04114±0.00283     0.73427±0.07946     0.03694±0.00241  
+  Without temporal pairing                     0.04595±0.00136     0.15221±0.00450     0.07285±0.00262     0.96667±0.00552     0.04753±0.00131  
+  Proposed                                     0.04101±0.00208     0.13586±0.00690     0.06385±0.00345     0.97593±0.00262     0.04202±0.00218  
+  fraction of consecutive pairs where new posts arrived: 0.3019
+
+[SIGNIFICANCE]  difference = proposed minus other   (many comparisons: treat borderline p with caution)
+  vs CNN-Text (source text)
+      F1@W      diff=+0.0483  95% CI [+0.0255, +0.0698]  p=0.0000   t=11.765 p_t=0.0071
+      F1@k=3    diff=+0.0271  95% CI [+0.0052, +0.0488]  p=0.0140
+      F1@k=5    diff=+0.0373  95% CI [+0.0151, +0.0592]  p=0.0020
+      flip rate diff=+0.0180  95% CI [+0.0141, +0.0224]  p=0.0000
+  vs BERT (source text)
+      F1@W      diff=+0.0079  95% CI [-0.0104, +0.0262]  p=0.4180   t=3.855 p_t=0.0612
+      F1@k=3    diff=-0.0134  95% CI [-0.0304, +0.0051]  p=0.1520
+      F1@k=5    diff=-0.0032  95% CI [-0.0216, +0.0166]  p=0.7200
+      flip rate diff=+0.0180  95% CI [+0.0141, +0.0224]  p=0.0000
+  vs GRU (post sequence)
+      F1@W      diff=+0.0294  95% CI [+0.0120, +0.0463]  p=0.0010   t=2.623 p_t=0.1198
+      F1@k=3    diff=+0.0695  95% CI [+0.0490, +0.0909]  p=0.0000
+      F1@k=5    diff=+0.0430  95% CI [+0.0237, +0.0616]  p=0.0000
+      flip rate diff=-0.0095  95% CI [-0.0148, -0.0044]  p=0.0000
+  vs Branch-LSTM
+      F1@W      diff=+0.0328  95% CI [+0.0140, +0.0517]  p=0.0000   t=3.037 p_t=0.0934
+      F1@k=3    diff=+0.0302  95% CI [+0.0108, +0.0501]  p=0.0030
+      F1@k=5    diff=+0.0258  95% CI [+0.0059, +0.0463]  p=0.0130
+      flip rate diff=-0.0072  95% CI [-0.0124, -0.0023]  p=0.0050
+  vs Propagation-GNN
+      F1@W      diff=+0.0322  95% CI [+0.0150, +0.0492]  p=0.0000   t=3.364 p_t=0.0782
+      F1@k=3    diff=+0.0581  95% CI [+0.0376, +0.0803]  p=0.0000
+      F1@k=5    diff=+0.0516  95% CI [+0.0328, +0.0713]  p=0.0000
+      flip rate diff=-0.0142  95% CI [-0.0205, -0.0082]  p=0.0000
+  vs Temporal-GNN
+      F1@W      diff=+0.0268  95% CI [+0.0099, +0.0444]  p=0.0020   t=4.771 p_t=0.0412
+      F1@k=3    diff=+0.0493  95% CI [+0.0286, +0.0706]  p=0.0000
+      F1@k=5    diff=+0.0300  95% CI [+0.0112, +0.0502]  p=0.0060
+      flip rate diff=-0.0120  95% CI [-0.0179, -0.0067]  p=0.0000
+  vs BERT-Early (30-min snapshot)
+      F1@W      diff=-0.0015  95% CI [-0.0131, +0.0103]  p=0.8010   t=-0.130 p_t=0.9086
+      F1@k=3    diff=+0.0071  95% CI [-0.0051, +0.0197]  p=0.2530
+      F1@k=5    diff=+0.0077  95% CI [-0.0046, +0.0194]  p=0.2240
+      flip rate diff=-0.0050  95% CI [-0.0085, -0.0015]  p=0.0020
+  vs lambda=0 (random horizons)
+      F1@W      diff=+0.0001  95% CI [-0.0100, +0.0099]  p=0.9630   t=0.009 p_t=0.9938
+      F1@k=3    diff=+0.0052  95% CI [-0.0060, +0.0155]  p=0.3230
+      F1@k=5    diff=+0.0023  95% CI [-0.0078, +0.0126]  p=0.6860
+      flip rate diff=-0.0017  95% CI [-0.0050, +0.0017]  p=0.3570
+  vs Without temporal pairing
+      F1@W      diff=+0.0000  95% CI [-0.0099, +0.0102]  p=0.9920   t=0.005 p_t=0.9963
+      F1@k=3    diff=-0.0026  95% CI [-0.0131, +0.0078]  p=0.6430
+      F1@k=5    diff=+0.0027  95% CI [-0.0074, +0.0136]  p=0.6290
+      flip rate diff=-0.0025  95% CI [-0.0058, +0.0010]  p=0.1720
+
+[LATEX]  Method & Acc & Precision & Recall & F1 & Macro-F1 & TTD-first
+CNN-Text (source text) & 0.8616 & 0.8587 & 0.8629 & 0.8607 & 0.8616 & 4.15 \\
+BERT (source text) & 0.9013 & 0.8966 & 0.9076 & 0.9012 & 0.9012 & 2.96 \\
+GRU (post sequence) & 0.8809 & 0.8813 & 0.8781 & 0.8796 & 0.8809 & 2.46 \\
+Branch-LSTM & 0.8784 & 0.8848 & 0.8687 & 0.8762 & 0.8783 & 1.67 \\
+Propagation-GNN & 0.8777 & 0.8744 & 0.8802 & 0.8769 & 0.8776 & 1.87 \\
+Temporal-GNN & 0.8859 & 0.9032 & 0.8622 & 0.8822 & 0.8858 & 1.67 \\
+BERT-Early (30-min snapshot) & 0.9088 & 0.8889 & 0.9343 & 0.9105 & 0.9087 & 1.39 \\
+lambda=0 (random horizons) & 0.9084 & 0.8979 & 0.9214 & 0.9090 & 0.9084 & 1.28 \\
+Without temporal pairing & 0.9102 & 0.9138 & 0.9048 & 0.9090 & 0.9102 & 1.22 \\
+Proposed & 0.9088 & 0.8982 & 0.9206 & 0.9091 & 0.9088 & 1.20 \\
+
+[PREVIOUS REVISION RUN]  cross-check only: different pipeline, do not mix with the tables above
+  bert_early: no result files found
+  proposed: no result files found
+  no_temporal_pairing: no result files found

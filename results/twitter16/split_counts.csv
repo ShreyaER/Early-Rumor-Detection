@@ -1,0 +1,4 @@
+,rumor,non_rumor,total
+train,429,143,572
+val,92,31,123
+test,92,31,123

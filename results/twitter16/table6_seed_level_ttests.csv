@@ -1,0 +1,19 @@
+,comparison,metric,delta,t,p
+0,proposed - cnn_text,f1,0.0634,2.9944,0.0958
+1,proposed - cnn_text,macro_f1,0.144,3.0481,0.0929
+2,proposed - rnn,f1,0.1383,5.892,0.0276
+3,proposed - rnn,macro_f1,0.19,15.1619,0.0043
+4,proposed - branch_lstm,f1,0.0634,4.1829,0.0527
+5,proposed - branch_lstm,macro_f1,0.1383,3.6207,0.0685
+6,proposed - prop_gnn,f1,0.1472,4.7027,0.0424
+7,proposed - prop_gnn,macro_f1,0.2136,3.6613,0.0672
+8,proposed - temp_gnn,f1,0.0711,2.3308,0.1451
+9,proposed - temp_gnn,macro_f1,0.0957,2.212,0.1575
+10,proposed - source_only,f1,0.0064,0.4687,0.6854
+11,proposed - source_only,macro_f1,0.0177,0.5854,0.6175
+12,proposed - bert_early,f1,0.0142,0.8344,0.4918
+13,proposed - bert_early,macro_f1,0.0416,1.3115,0.32
+14,proposed - no_contrastive,f1,0.0139,1.0487,0.4044
+15,proposed - no_contrastive,macro_f1,0.0309,1.3431,0.3114
+16,proposed - no_pairing,f1,-0.0043,-1.3806,0.3015
+17,proposed - no_pairing,macro_f1,-0.0147,-2.2108,0.1576

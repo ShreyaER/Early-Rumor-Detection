@@ -1,0 +1,10 @@
+,value
+events,818
+rumor (true+false+unverified),613
+non-rumor,205
+"retweets per event, whole cascade: mean",424.2
+  median,104.0
+retweets per event within 30 min: mean,155.9
+events with >= 1 retweet within 30 min (%),97.7
+"events with more than 50 retweets in 30 min (baseline cap, %)",74.4
+reply text available,no (source tweet only)
