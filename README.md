@@ -67,7 +67,7 @@ code/
   analyze_results.py           aggregates the Twitter15 JSON/NPZ outputs
   audit_csv.py                 checks for duplicated rows / constant TTDs (used on the first-submission tables)
   pheme_analysis.py            PHEME tables and tests from the per-run .npz files
-  make_figs.py                 Figures 1-3 of the manuscript
+  make_figs.py                 Figures 1-3 of the manuscript (all four datasets)
   colab_verify_and_package.py  re-checks the Twitter15/Weibo values against the saved results
 notebooks/
   twitter15_baselines_and_tests.py         source-only BERT, baselines, tests, sensitivity (Colab cells)
@@ -81,9 +81,9 @@ figures/                       fig_ttd_decomposition, fig_f1_vs_time, fig_forest
 archive/first_submission/      notebooks of the first submission (not used in the revised paper)
 ```
 
-The per-run prediction files for Twitter16 and PHEME (`.npz`, 167 MB) are attached to the GitHub
-release **revision-1**. The Weibo model outputs (`.pkl`, about 0.7 GB) are available from the
-authors on request.
+Per-run predictions: Twitter15 in `results/twitter15/` (`.npz`); Twitter16 and PHEME
+(`raw_predictions_twitter16_pheme.zip`, `.npz`) and Weibo (`raw_predictions_weibo.zip`, `.pkl`) attached to
+the GitHub release **revision-1**.
 
 ## 4. Data
 
